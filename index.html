@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Lumière Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a1410;--paper:#f7f3ee;--cream:#ede8df;--gold:#b8935a;--gold2:#d4ae7a;
+  --muted:#7a7060;--card:#fff;--border:rgba(184,147,90,0.22);--danger:#b83232;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.65;min-height:100vh;font-weight:300;letter-spacing:.02em}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;letter-spacing:.05em}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+input,select,textarea{font-family:'Jost',sans-serif;font-size:15px;outline:none;width:100%;background:#fff;border:1px solid var(--border);padding:10px 13px;color:var(--ink);transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+textarea{resize:vertical;min-height:120px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:15px 32px;background:rgba(247,243,238,0.96);border-bottom:1px solid var(--border);backdrop-filter:blur(8px)}
+.logo{font-size:1.6rem;font-style:italic;font-family:'Cormorant Garamond',serif;color:var(--ink);cursor:pointer;letter-spacing:.06em}
+.nav-links{display:flex;gap:22px;list-style:none}
+.nav-links a{font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);cursor:pointer;text-decoration:none;transition:all .2s;padding-bottom:2px;border-bottom:1px solid transparent}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* PAGE */
+.page{animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 24px;background:linear-gradient(150deg,var(--paper) 0%,var(--cream) 100%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;opacity:.04;background-image:radial-gradient(var(--gold) 1px,transparent 1px);background-size:42px 42px;pointer-events:none}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.32em;color:var(--gold);margin-bottom:20px;position:relative}
+.hero h1{font-size:clamp(3rem,7vw,6rem);line-height:1.06;margin-bottom:18px;position:relative}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero-sub{font-size:15px;color:var(--muted);max-width:430px;line-height:1.9;margin-bottom:34px;position:relative}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;position:relative}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:12px 28px;font-family:'Jost',sans-serif;font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:.2em;transition:all .25s}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-dark:hover{background:var(--gold)}
+.btn-outline{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+.btn-outline:hover{background:var(--ink);color:var(--paper)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:var(--ink)}
+.btn-red{background:var(--danger);color:#fff;padding:6px 14px;font-size:11px}
+.btn-red:hover{background:#8c2020}
+.btn-sm{padding:7px 16px;font-size:11px}
+.btn:disabled{opacity:.55;pointer-events:none}
+
+/* SECTION */
+.section{padding:60px 32px;max-width:1120px;margin:0 auto}
+.sec-label{font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--gold);margin-bottom:10px;display:block}
+.sec-title{font-size:clamp(2rem,3.8vw,3rem);line-height:1.15;margin-bottom:14px}
+.sec-body{font-size:15px;line-height:1.9;color:var(--muted);max-width:580px}
+.divider{width:50px;height:1px;background:var(--gold);margin:18px 0}
+
+/* CONTACT STRIP */
+.contact-strip{background:var(--cream);padding:38px 32px;display:flex;flex-wrap:wrap;gap:26px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ci{flex:1;min-width:155px}
+.ci .cl{font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:var(--gold);margin-bottom:4px}
+.ci .cv{font-family:'Cormorant Garamond',serif;font-size:1.1rem;letter-spacing:.03em}
+
+/* TESTIMONIALS */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:28px}
+.tcard{background:var(--card);padding:28px;border:1px solid var(--border);position:relative}
+.tcard::before{content:'\201C';font-size:4.5rem;color:var(--gold);opacity:.22;position:absolute;top:4px;left:16px;line-height:1;font-family:'Cormorant Garamond',serif}
+.ttext{font-size:14px;line-height:1.88;color:var(--muted);margin-bottom:14px;font-style:italic}
+.tauthor{font-size:11px;text-transform:uppercase;letter-spacing:.18em}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.about-img{aspect-ratio:3/4;background:var(--cream);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;border:1px solid var(--border)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:28px}
+.svc-card{padding:22px;border:1px solid var(--border);transition:border-color .25s,transform .25s}
+.svc-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.svc-card h4{font-size:1.1rem;margin-bottom:7px}
+.svc-card p{font-size:14px;color:var(--muted);line-height:1.7}
+
+/* FILTER */
+.filter-bar{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 10px}
+.fbtn{padding:6px 15px;font-size:11px;text-transform:uppercase;letter-spacing:.14em;border:1px solid rgba(184,147,90,.35);background:transparent;color:var(--muted);transition:all .2s;font-family:'Jost',sans-serif;cursor:pointer}
+.fbtn:hover{border-color:var(--gold);color:var(--gold)}
+.fbtn.active{background:var(--gold);border-color:var(--gold);color:#fff}
+
+/* PORTFOLIO */
+.pgrid{columns:3 290px;column-gap:14px;margin-top:10px}
+.pitem{position:relative;overflow:hidden;background:var(--cream);margin-bottom:14px;break-inside:avoid;display:block}
+.pitem img{width:100%;height:auto;display:block;transition:transform .55s ease}
+.pitem:hover img{transform:scale(1.06)}
+.poverlay{position:absolute;inset:0;background:rgba(26,20,16,.5);opacity:0;transition:opacity .3s;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;gap:3px}
+.pitem:hover .poverlay{opacity:1}
+.ov-cat{font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:var(--gold2)}
+.ov-cap{font-size:14px;color:#fff}
+
+/* PERSONALITIES */
+.pergrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-top:28px}
+.percard{cursor:pointer;background:var(--card);border:1px solid var(--border);overflow:hidden;transition:transform .28s}
+.percard:hover{transform:translateY(-5px)}
+.percard-img{aspect-ratio:1;overflow:hidden;background:var(--cream);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
+.percard-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.percard:hover .percard-img img{transform:scale(1.07)}
+.percard-body{padding:18px}
+.percard-body h3{font-size:1.3rem;margin-bottom:3px}
+.percard-role{font-size:10px;text-transform:uppercase;letter-spacing:.2em;color:var(--gold);margin-bottom:8px;display:block}
+.percard-body p{font-size:14px;color:var(--muted);line-height:1.7}
+
+/* PERSONALITY DETAIL */
+.pd-wrap{max-width:860px;margin:0 auto;padding:40px 28px}
+.pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;margin-bottom:36px}
+.pd-img{aspect-ratio:3/4;overflow:hidden;background:var(--cream);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.pd-img img{width:100%;height:100%;object-fit:cover}
+.pd-info h1{font-size:2.6rem;margin-bottom:4px}
+.pd-role{font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:var(--gold);margin-bottom:20px;display:block}
+.pd-bio{font-size:15px;line-height:1.9;color:var(--muted)}
+.back-link{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);cursor:pointer;margin-bottom:28px;display:inline-block;transition:color .2s}
+.back-link:hover{color:var(--gold)}
+
+/* BOOKING */
+.bwrap{max-width:680px;margin:0 auto;padding:40px 28px}
+.fgroup{margin-bottom:18px}
+.fgroup label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.2em;color:var(--muted);margin-bottom:6px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* SUCCESS */
+.success-wrap{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px 24px}
+.success-icon{font-size:3rem;margin-bottom:16px}
+.success-wrap h2{font-size:2.4rem;margin-bottom:10px}
+.success-wrap p{color:var(--muted);margin-bottom:28px;font-size:15px}
+
+/* ADMIN */
+.admin-wrap{max-width:920px;margin:0 auto;padding:32px 24px}
+.admin-login{max-width:400px;margin:8vh auto;padding:32px;background:var(--card);border:1px solid var(--border)}
+.admin-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:28px;flex-wrap:wrap}
+.atab{padding:10px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;font-family:'Jost',sans-serif;cursor:pointer}
+.atab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.acard{background:var(--card);border:1px solid var(--border);padding:22px;margin-bottom:14px}
+.acard h4{font-size:1.15rem;margin-bottom:4px}
+.meta{font-size:13px;color:var(--muted)}
+
+/* photo grid */
+.aphoto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:18px}
+.aphoto-item{position:relative;aspect-ratio:1;overflow:hidden;background:var(--cream);border:1px solid var(--border)}
+.aphoto-item img{width:100%;height:100%;object-fit:cover;display:block}
+.aphoto-meta{position:absolute;bottom:0;left:0;right:0;background:rgba(26,20,16,.75);padding:5px 7px}
+.aphoto-meta span{font-size:10px;color:var(--gold2);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.del-btn{position:absolute;top:5px;right:5px;background:var(--danger);color:#fff;border:none;cursor:pointer;width:26px;height:26px;border-radius:50%;font-size:12px;display:flex;align-items:center;justify-content:center}
+
+/* upload */
+.upload-area{border:2px dashed rgba(184,147,90,.42);padding:28px 20px;text-align:center;cursor:pointer;background:#fff;transition:border-color .2s}
+.upload-area:hover{border-color:var(--gold)}
+.upload-area input[type=file]{display:none}
+.ua-icon{font-size:2.2rem;margin-bottom:8px}
+.upload-area p{font-size:14px;color:var(--muted)}
+.ua-name{margin-top:5px;font-size:13px;color:var(--gold)}
+.upload-preview{margin-top:10px;max-height:180px;object-fit:cover;width:100%;display:block}
+.pbar{height:3px;background:rgba(184,147,90,.2);margin-top:8px;border-radius:2px}
+.pbar-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .3s}
+
+.alert{padding:11px 15px;margin-bottom:16px;font-size:14px}
+.alert-success{background:#f0faf5;border-left:3px solid #4caf82;color:#2d7a56}
+.alert-error{background:#fdf5f5;border-left:3px solid #e07070;color:#a84545}
+.loading{text-align:center;padding:40px;color:var(--muted);font-size:14px}
+.spin{display:inline-block;width:18px;height:18px;border:2px solid rgba(184,147,90,.3);border-top-color:var(--gold);border-radius:50%;animation:sp .8s linear infinite;margin-right:5px;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* FOOTER */
+footer{background:var(--ink);color:var(--paper);padding:30px;text-align:center}
+footer .fl{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-style:italic;color:var(--gold2);margin-bottom:6px}
+footer p{font-size:12px;color:rgba(247,243,238,.45);letter-spacing:.1em}
+
+/* CONFIG BANNER */
+.config-banner{background:#fff8e1;border:1px solid #f9a825;padding:14px 22px;margin:14px;border-radius:4px;font-size:13px;color:#5d4037;line-height:1.7}
+.config-banner strong{color:#e65100}
+.config-banner code{background:rgba(0,0,0,.07);padding:1px 5px;border-radius:3px;font-size:12px}
+
+@media(max-width:700px){
+  nav{padding:10px 16px}.nav-links{gap:12px}.nav-links a{font-size:11px}
+  .section{padding:38px 16px}.about-grid,.pd-grid{grid-template-columns:1fr;gap:22px}
+  .frow{grid-template-columns:1fr}.contact-strip{padding:26px 16px}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<!--
+  SCRIPTS LOAD IN ORDER:
+  1. React  2. ReactDOM  3. Supabase  4. App (uses all three as globals)
+  No Babel, no JSX — pure createElement calls. Works in any browser, opens directly from disk.
+-->
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   CONFIGURATION  —  edit these three values, then save & open
+   ════════════════════════════════════════════════════════════
+   For production deployments use a build script to inject
+   environment variables instead of committing real keys here.
+   See .env.example for the Netlify / Vercel approach.
+   ════════════════════════════════════════════════════════════ */
+var CFG = {
+  url:  'https://kcasabxrszhtjmmqifof.supabase.co',       // e.g. https://abcd1234.supabase.co
+  key:  'sb_publishable_CmauUxCsoigTixtPOWdReg_JeaodxPt',  // anon/public key from Supabase dashboard
+  pass: 'admin123'              // admin panel password — change this!
+};
+/* ═══════════════════════════════════════════════════════════ */
+
+(function(){
+  var h = React.createElement;
+  var useState   = React.useState;
+  var useEffect  = React.useEffect;
+  var useRef     = React.useRef;
+
+  var configured = CFG.url !== 'YOUR_SUPABASE_URL';
+  var sb = configured ? supabase.createClient(CFG.url, CFG.key) : null;
+
+  /* ── DB helpers ── */
+  function dbGet(table){
+    if(!sb) return Promise.resolve([]);
+    return sb.from(table).select('*').order('created_at',{ascending:false}).then(function(r){return r.data||[];});
+  }
+  function dbGetAsc(table,col){
+    col=col||'name';
+    if(!sb) return Promise.resolve([]);
+    return sb.from(table).select('*').order(col,{ascending:true}).then(function(r){return r.data||[];});
+  }
+  function dbInsert(table,payload){
+    if(!sb) return Promise.resolve({error:null});
+    return sb.from(table).insert([payload]).select();
+  }
+  function dbUpdate(table,id,payload){
+    if(!sb) return Promise.resolve({error:null});
+    return sb.from(table).update(payload).eq('id',id);
+  }
+  function dbDelete(table,id){
+    if(!sb) return Promise.resolve({});
+    return sb.from(table).delete().eq('id',id);
+  }
+  function uploadFile(file,bucket){
+    if(!sb) return Promise.reject(new Error('Not configured'));
+    var ext=file.name.split('.').pop();
+    var path=Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
+    return sb.storage.from(bucket).upload(path,file,{upsert:false}).then(function(r){
+      if(r.error) throw r.error;
+      var pub=sb.storage.from(bucket).getPublicUrl(path);
+      return {url:pub.data.publicUrl,storagePath:path};
+    });
+  }
+
+  /* ── Micro components ── */
+  function Spin(){ return h('span',{className:'spin'}); }
+
+  function Msg(p){
+    return p.text ? h('div',{className:'alert alert-'+p.type},p.text) : null;
+  }
+
+  function FileUpload(p){
+    var ref=useRef();
+    var _n=useState(''); var name=_n[0]; var setName=_n[1];
+    function pick(e){
+      var files=Array.from(e.target.files); if(!files.length) return;
+      if(p.multiple){
+        setName(files.length + ' files selected');
+        p.onFiles(files);
+      } else {
+        setName(files[0].name);
+        p.onFile(files[0]);
+      }
+    }
+    return h('div',{className:'upload-area',onClick:function(){ref.current.click();}},
+      h('input',{type:'file',accept:'image/*',ref:ref,onChange:pick,multiple:!!p.multiple}),
+      p.preview
+        ? h('img',{src:p.preview,className:'upload-preview',alt:'preview',onClick:function(e){e.stopPropagation();}})
+        : h('div',{className:'ua-icon'},'📁'),
+      h('p',null,p.label||(p.multiple ? 'Click to browse or drop multiple images' : 'Click to browse or drop an image')),
+      name && h('div',{className:'ua-name'},name)
+    );
+  }
+
+  /* ── ConfigBanner ── */
+  function ConfigBanner(){
+    return h('div',{className:'config-banner'},
+      h('strong',null,'⚙️ Setup required: '),
+      'Open this HTML file and replace ',
+      h('code',null,'YOUR_SUPABASE_URL'),', ',
+      h('code',null,'YOUR_SUPABASE_ANON_KEY'),', and the admin password near the top of the script ',
+      'with your real values. Run ',h('code',null,'supabase-setup.sql'),' in your Supabase SQL editor first.'
+    );
+  }
+
+  /* ── Nav ── */
+  function Nav(p){
+    var links=[
+      {k:'home',l:'Home'},{k:'about',l:'About'},
+      {k:'portfolio',l:'Portfolio'},{k:'personalities',l:'Personalities'},
+      {k:'booking',l:'Book a Session'},
+    ];
+    return h('nav',null,
+      h('div',{className:'logo',onClick:function(){p.setPage('home');}},'\u{1F4F7}\u00A0Lumi\u00E8re'),
+      h('ul',{className:'nav-links'},
+        links.map(function(l){
+          return h('li',{key:l.k},
+            h('a',{className:p.page===l.k?'active':'',onClick:function(){p.setPage(l.k);}},l.l)
+          );
+        })
+      )
+    );
+  }
+
+  /* ── Footer ── */
+  function Footer(){
+    return h('footer',null,
+      h('div',{className:'fl'},'Lumi\u00E8re'),
+      h('p',null,'\u00A9 '+new Date().getFullYear()+' Lumi\u00E8re Photography \u00B7 All rights reserved')
+    );
+  }
+
+  /* ═══ HOME ═══ */
+  var TESTI=[
+    {t:"Working with Lumi\u00E8re was transformative. Every shot captured the essence of who we are as a couple. We couldn't be more grateful.",a:'\u2014 Amara & Kwame, Wedding Clients'},
+    {t:'The portraits created for our brand campaign stopped us in our tracks. Pure artistry, pure light. Our engagement doubled that quarter.',a:'\u2014 James Osei, Creative Director'},
+    {t:"I've worked with many photographers across Africa and Europe. None have the eye for emotion and light that Lumi\u00E8re possesses.",a:'\u2014 Nana Adjoa, Fashion Editor'},
+  ];
+  function HomePage(p){
+    return h('div',{className:'page'},
+      h('div',{className:'hero'},
+        h('p',{className:'eyebrow'},'Photography & Visual Storytelling'),
+        h('h1',null,'Where ',h('em',null,'light'),' becomes memory'),
+        h('p',{className:'hero-sub'},'Award-winning portrait, editorial and wedding photography based in Accra, Ghana \u2014 capturing the stories that matter most.'),
+        h('div',{className:'hero-btns'},
+          h('button',{className:'btn btn-dark',onClick:function(){p.setPage('portfolio');}},'\u{1F5BC}\uFE0F\u00A0View Portfolio'),
+          h('button',{className:'btn btn-outline',onClick:function(){p.setPage('booking');}},'\u{1F4C5}\u00A0Book a Session')
+        )
+      ),
+      h('div',{className:'contact-strip'},
+        [{l:'Location',v:'Accra, Ghana'},{l:'Email',v:'hello@lumiere.photo'},
+         {l:'Phone',v:'+233 20 000 0000'},{l:'Instagram',v:'@lumiere.photo'},
+         {l:'Availability',v:'Open for 2025 bookings'}]
+        .map(function(c){return h('div',{className:'ci',key:c.l},h('div',{className:'cl'},c.l),h('div',{className:'cv'},c.v));})
+      ),
+      h('div',{className:'section'},
+        h('span',{className:'sec-label'},'Client Words'),
+        h('h2',{className:'sec-title'},"Stories from those we've served"),
+        h('div',{className:'tgrid'},
+          TESTI.map(function(t,i){
+            return h('div',{className:'tcard',key:i},
+              h('p',{className:'ttext'},t.t),
+              h('div',{className:'tauthor'},t.a)
+            );
+          })
+        )
+      ),
+      h(Footer)
+    );
+  }
+
+  /* ═══ ABOUT ═══ */
+  var SVCS=[
+    {t:'Wedding & Events',d:'Full-day coverage of your most cherished moments, from intimate ceremonies to grand celebrations.'},
+    {t:'Portrait Sessions',d:'Individual and family portraits that reveal character, emotion and the quiet beauty of the everyday.'},
+    {t:'Editorial & Brand',d:'Creative direction and photography for brands, magazines and campaigns that demand distinction.'},
+    {t:'Personality Spotlights',d:'In-depth visual storytelling sessions for public figures, artists and change-makers.'},
+    {t:'Corporate Events',d:'Professional coverage of conferences, launches and corporate gatherings across Ghana and beyond.'},
+    {t:'Fine Art Prints',d:'Museum-quality fine art prints available in limited editions for collectors and interior designers.'},
+  ];
+  function AboutPage(p){
+    return h('div',{className:'page'},
+      h('div',{className:'section'},
+        h('div',{className:'about-grid'},
+          h('div',{className:'about-img'},
+            h('img',{src:'Kwame.jpg',alt:'Photographer Portrait',style:{width:'100%',height:'100%',objectFit:'cover'}})
+          ),
+          h('div',null,
+            h('span',{className:'sec-label'},'About the Artist'),
+            h('h2',{className:'sec-title'},'Kwame Adobaw'),
+            h('div',{className:'divider'}),
+            h('p',{className:'sec-body',style:{marginBottom:14}},'I am a visual storyteller rooted in Accra and reaching across the continent. My work is shaped by a deep belief that light is the truest language of emotion.'),
+            h('p',{className:'sec-body',style:{marginBottom:14}},'With over twelve years behind the lens, I have documented weddings, crafted editorial campaigns for international fashion houses, and created portrait series exhibited in Lagos, Nairobi and Paris.'),
+            h('p',{className:'sec-body'},'My approach is patient, observant and collaborative. I seek the unguarded moment and hold it in time.'),
+            h('div',{style:{marginTop:26}},h('button',{className:'btn btn-dark',onClick:function(){p.setPage('booking');}},'\u2709\uFE0F\u00A0Work with Me'))
+          )
+        )
+      ),
+      h('div',{style:{background:'var(--cream)',padding:'1px 0'}},
+        h('div',{className:'section'},
+          h('span',{className:'sec-label'},'What I Offer'),
+          h('h2',{className:'sec-title'},'Services'),
+          h('div',{className:'svc-grid'},
+            SVCS.map(function(s,i){return h('div',{className:'svc-card',key:i},h('h4',null,s.t),h('p',null,s.d));})
+          )
+        )
+      ),
+      h(Footer)
+    );
+  }
+
+  /* ═══ PORTFOLIO ═══ */
+  function PortfolioPage(){
+    var _p=useState([]); var photos=_p[0]; var setPhotos=_p[1];
+    var _c=useState([]); var cats=_c[0]; var setCats=_c[1];
+    var _f=useState('All'); var filter=_f[0]; var setFilter=_f[1];
+    var _l=useState(true); var loading=_l[0]; var setLoading=_l[1];
+
+    useEffect(function(){
+      if(!configured){setLoading(false);return;}
+      Promise.all([dbGet('portfolio_photos'),dbGetAsc('photo_categories')]).then(function(r){
+        setPhotos(r[0]); setCats(r[1]); setLoading(false);
+      });
+    },[]);
+
+    var shown = filter==='All' ? photos : photos.filter(function(p){return p.category===filter;});
+
+    return h('div',{className:'page'},
+      h('div',{className:'section'},
+        h('span',{className:'sec-label'},'The Work'),
+        h('h2',{className:'sec-title'},'Portfolio'),
+        h('p',{className:'sec-body'},'A curated selection spanning weddings, portraits, editorial and fine art.'),
+        !loading && cats.length>0 && h('div',{className:'filter-bar'},
+          [h('button',{key:'all',className:'fbtn'+(filter==='All'?' active':''),onClick:function(){setFilter('All');}},  'All')]
+          .concat(cats.map(function(c){
+            return h('button',{key:c.id,className:'fbtn'+(filter===c.name?' active':''),onClick:function(){setFilter(c.name);}},c.name);
+          }))
+        ),
+        loading ? h('div',{className:'loading'},h(Spin),'Loading gallery\u2026')
+        : !configured ? h('div',{className:'loading'},'Configure Supabase credentials to see photos.')
+        : shown.length===0 ? h('div',{className:'loading'},filter==='All'?'No photos yet. Upload some in the admin panel.':'No photos in "'+filter+'" yet.')
+        : h('div',{className:'pgrid'},
+            shown.map(function(p){
+              return h('div',{className:'pitem',key:p.id},
+                h('img',{src:p.image_url,alt:p.caption||'photo',loading:'lazy'}),
+                h('div',{className:'poverlay'},
+                  p.category && h('span',{className:'ov-cat'},p.category),
+                  p.caption  && h('span',{className:'ov-cap'},p.caption)
+                )
+              );
+            })
+          )
+      ),
+      h(Footer)
+    );
+  }
+
+  /* ═══ PERSONALITIES ═══ */
+  function PersonalitiesPage(p){
+    var _pe=useState([]); var people=_pe[0]; var setPeople=_pe[1];
+    var _l=useState(true); var loading=_l[0]; var setLoading=_l[1];
+    useEffect(function(){
+      if(!configured){setLoading(false);return;}
+      dbGet('personalities').then(function(d){setPeople(d);setLoading(false);});
+    },[]);
+    function open(person){p.setSelected(person);p.setPage('detail');}
+    return h('div',{className:'page'},
+      h('div',{className:'section'},
+        h('span',{className:'sec-label'},'Faces & Stories'),
+        h('h2',{className:'sec-title'},'Personality Spotlights'),
+        h('p',{className:'sec-body'},'In-depth portrait sessions with creators, leaders and visionaries shaping our world.'),
+        loading ? h('div',{className:'loading'},h(Spin),'Loading\u2026')
+        : !configured ? h('div',{className:'loading'},'Configure Supabase credentials to see personalities.')
+        : people.length===0 ? h('div',{className:'loading'},'No personalities yet. Add some in the admin panel.')
+        : h('div',{className:'pergrid'},
+            people.map(function(person){
+              return h('div',{className:'percard',key:person.id,onClick:function(){open(person);}},
+                h('div',{className:'percard-img'},
+                  person.image_url ? h('img',{src:person.image_url,alt:person.name}) : 'No image'
+                ),
+                h('div',{className:'percard-body'},
+                  h('h3',null,person.name),
+                  person.role && h('span',{className:'percard-role'},person.role),
+                  h('p',null,person.summary)
+                )
+              );
+            })
+          )
+      ),
+      h(Footer)
+    );
+  }
+
+  /* ═══ PERSONALITY DETAIL ═══ */
+  function DetailPage(p){
+    if(!p.person){p.setPage('personalities');return null;}
+    var person=p.person;
+    var _g=useState([]); var gallery=_g[0]; var setGallery=_g[1];
+    var _l=useState(true); var loading=_l[0]; var setLoading=_l[1];
+
+    useEffect(function(){
+      if(!sb) return;
+      sb.from('personality_gallery').select('*').eq('personality_id',person.id).order('created_at',{ascending:true})
+        .then(function(r){setGallery(r.data||[]);setLoading(false);});
+    },[person.id]);
+
+    return h('div',{className:'page'},
+      h('div',{className:'pd-wrap'},
+        h('span',{className:'back-link',onClick:function(){p.setPage('personalities');}},'\u2190 Back to Personalities'),
+        h('div',{className:'pd-grid'},
+          h('div',{className:'pd-img'},
+            person.image_url ? h('img',{src:person.image_url,alt:person.name}) : 'No image'
+          ),
+          h('div',{className:'pd-info'},
+            h('h1',null,person.name),
+            person.role && h('span',{className:'pd-role'},person.role),
+            h('div',{className:'divider'}),
+            h('p',{className:'pd-bio'},person.bio||person.summary),
+            person.quote && h('blockquote',{style:{marginTop:22,borderLeft:'3px solid var(--gold)',paddingLeft:18,fontStyle:'italic',fontSize:'1.15rem',lineHeight:1.65,fontFamily:'Cormorant Garamond,serif'}},'\u201C'+person.quote+'\u201D')
+          )
+        ),
+        person.detail && h('div',{style:{borderTop:'1px solid var(--border)',paddingTop:28,marginBottom:40}},
+          h('p',{style:{fontSize:15,lineHeight:1.9,color:'var(--muted)',maxWidth:680}},person.detail)
+        ),
+        gallery.length > 0 && h('div',{style:{borderTop:'1px solid var(--border)',paddingTop:40}},
+          h('span',{className:'sec-label'},'Gallery'),
+          h('h2',{className:'sec-title',style:{fontSize:'2rem',marginBottom:24}},'Moments Captured'),
+          h('div',{className:'pgrid'},
+            gallery.map(function(img){
+              return h('div',{className:'pitem',key:img.id},
+                h('img',{src:img.image_url,alt:''})
+              );
+            })
+          )
+        )
+      ),
+      h(Footer)
+    );
+  }
+
+  /* ═══ BOOKING ═══ */
+  function BookingPage(p){
+    var _f=useState({name:'',email:'',phone:'',service:'',date:'',message:''}); var f=_f[0]; var setF=_f[1];
+    var _b=useState(false); var busy=_b[0]; var setBusy=_b[1];
+    var _d=useState(false); var done=_d[0]; var setDone=_d[1];
+    var _e=useState(''); var err=_e[0]; var setErr=_e[1];
+
+    function ch(e){var n=e.target.name,v=e.target.value;setF(function(x){var o=Object.assign({},x);o[n]=v;return o;});}
+
+    function submit(){
+      if(!f.name||!f.email||!f.service){setErr('Please fill in all required fields.');return;}
+      setErr(''); setBusy(true);
+      if(!configured){
+        setTimeout(function(){setBusy(false);setDone(true);},800);
+        return;
+      }
+
+      // 1. Save to Supabase for Admin Panel
+      dbInsert('bookings',{name:f.name,email:f.email,phone:f.phone,service:f.service,preferred_date:f.date||null,message:f.message})
+        .then(function(r){
+          if(r.error){setErr('Something went wrong. Please try again.');setBusy(false);return;}
+          
+          // 2. Send Email via FormSubmit
+          return fetch('https://formsubmit.co/ajax/adobaw.kjhcvoh@gmail.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              _subject: 'New Booking Request from ' + f.name,
+              Name: f.name,
+              Email: f.email,
+              Phone: f.phone || 'N/A',
+              Service: f.service,
+              'Preferred Date': f.date || 'Not specified',
+              Message: f.message || 'No message provided'
+            })
+          });
+        })
+        .then(function(){
+          setBusy(false);
+          setDone(true);
+        })
+        .catch(function(err){
+          console.error('Email error:', err);
+          setBusy(false);
+          setDone(true); // Still show success since it's saved in DB
+        });
+    }
+
+    if(done) return h('div',{className:'page'},
+      h('div',{className:'success-wrap'},
+        h('div',{className:'success-icon'},'\u2736'),
+        h('h2',null,'Booking Received'),
+        h('p',null,'Thank you, '+f.name+'. Your request has been sent.\nWe\u2019ll be in touch within 48 hours.'),
+        h('button',{className:'btn btn-dark',onClick:function(){p.setPage('home');}},'\u2190 Return to Homepage')
+      )
+    );
+
+    var SVC=['Wedding & Events','Portrait Session','Editorial & Brand','Personality Spotlight','Corporate Event','Fine Art Print'];
+    return h('div',{className:'page'},
+      h('div',{className:'bwrap'},
+        h('span',{className:'sec-label'},'Reserve Your Session'),
+        h('h2',{className:'sec-title'},'Book a Session'),
+        h('div',{className:'divider'}),
+        h('p',{className:'sec-body',style:{marginBottom:30}},"Fill in the form and we\u2019ll respond within 48 hours with availability and a custom quote."),
+        h(Msg,{type:'error',text:err}),
+        h('div',{className:'frow'},
+          h('div',{className:'fgroup'},h('label',null,'Full Name *'),h('input',{name:'name',value:f.name,onChange:ch,placeholder:'Your name'})),
+          h('div',{className:'fgroup'},h('label',null,'Email *'),h('input',{name:'email',type:'email',value:f.email,onChange:ch,placeholder:'your@email.com'}))
+        ),
+        h('div',{className:'frow'},
+          h('div',{className:'fgroup'},h('label',null,'Phone'),h('input',{name:'phone',value:f.phone,onChange:ch,placeholder:'+233 \u2026'})),
+          h('div',{className:'fgroup'},h('label',null,'Preferred Date'),h('input',{name:'date',type:'date',value:f.date,onChange:ch}))
+        ),
+        h('div',{className:'fgroup'},h('label',null,'Service *'),
+          h('select',{name:'service',value:f.service,onChange:ch},
+            [h('option',{key:'',value:''},'Select a service')].concat(SVC.map(function(s){return h('option',{key:s,value:s},s);}))
+          )
+        ),
+        h('div',{className:'fgroup'},h('label',null,'Message'),h('textarea',{name:'message',value:f.message,onChange:ch,placeholder:'Tell me about your vision, event details, or any questions\u2026'})),
+        h('button',{className:'btn btn-gold',onClick:submit,disabled:busy},busy?h(Spin):null,busy?'Sending\u2026':'Send Booking Request')
+      )
+    );
+  }
+
+  /* ═══ ADMIN ═══ */
+  function AdminPage(){
+    var _a=useState(false); var authed=_a[0]; var setAuthed=_a[1];
+    var _p=useState(''); var pw=_p[0]; var setPw=_p[1];
+    var _e=useState(''); var err=_e[0]; var setErr=_e[1];
+    var _t=useState('categories'); var tab=_t[0]; var setTab=_t[1];
+
+    function login(){pw===CFG.pass?setAuthed(true):setErr('Incorrect password.');}
+
+    if(!authed) return h('div',{className:'page'},
+      h('div',{className:'admin-login'},
+        h('h2',{style:{fontSize:'1.9rem',marginBottom:7}},'Admin'),
+        h('p',{style:{fontSize:14,color:'var(--muted)',marginBottom:18}},'Enter your password to access the control panel.'),
+        h(Msg,{type:'error',text:err}),
+        h('div',{className:'fgroup'},h('label',null,'Password'),
+          h('input',{type:'password',value:pw,onChange:function(e){setPw(e.target.value);},onKeyDown:function(e){if(e.key==='Enter')login();},placeholder:'\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022'})
+        ),
+        h('button',{className:'btn btn-dark',style:{width:'100%',marginTop:8},onClick:login},'Enter')
+      )
+    );
+
+    var TABS=[{k:'categories',l:'Categories'},{k:'portfolio',l:'Portfolio'},{k:'personalities',l:'Personalities'},{k:'bookings',l:'Bookings'}];
+    return h('div',{className:'page'},
+      h('div',{className:'admin-wrap'},
+        h('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:22,flexWrap:'wrap',gap:12}},
+          h('div',null,h('span',{className:'sec-label'},'Control Panel'),h('h2',{className:'sec-title',style:{fontSize:'2.1rem'}},'Admin Dashboard')),
+          h('button',{className:'btn btn-outline btn-sm',onClick:function(){setAuthed(false);}},'Sign Out')
+        ),
+        h('div',{className:'admin-tabs'},
+          TABS.map(function(t){return h('button',{key:t.k,className:'atab'+(tab===t.k?' active':''),onClick:function(){setTab(t.k);}},t.l);})
+        ),
+        tab==='categories'    && h(AdminCats),
+        tab==='portfolio'     && h(AdminPortfolio),
+        tab==='personalities' && h(AdminPersonalities),
+        tab==='bookings'      && h(AdminBookings)
+      )
+    );
+  }
+
+  /* ── Admin: Categories ── */
+  function AdminCats(){
+    var _c=useState([]); var cats=_c[0]; var setCats=_c[1];
+    var _n=useState(''); var name=_n[0]; var setName=_n[1];
+    var _m=useState({type:'',text:''}); var msg=_m[0]; var setMsg=_m[1];
+    var _l=useState(true); var loading=_l[0]; var setLoading=_l[1];
+    useEffect(function(){load();},[]);
+    function load(){dbGetAsc('photo_categories').then(function(d){setCats(d);setLoading(false);});}
+    function add(){
+      if(!name.trim()){setMsg({type:'error',text:'Category name is required.'});return;}
+      dbInsert('photo_categories',{name:name.trim()}).then(function(r){
+        if(r.error){setMsg({type:'error',text:r.error.message});return;}
+        setMsg({type:'success',text:'Category added!'});setName('');load();
+      });
+    }
+    function del(id,n){
+      if(!confirm('Delete "'+n+'"? Photos tagged with it will lose the category.')) return;
+      dbDelete('photo_categories',id).then(load);
+    }
+    return h('div',null,
+      h('h3',{style:{fontSize:'1.4rem',marginBottom:10}},'Photo Categories'),
+      h('p',{style:{fontSize:13,color:'var(--muted)',marginBottom:16}},'Create categories here first, then assign them when uploading portfolio photos.'),
+      h(Msg,{type:msg.type,text:msg.text}),
+      h('div',{className:'acard'},
+        h('h4',{style:{marginBottom:14}},'Add New Category'),
+        h('div',{style:{display:'flex',gap:10}},
+          h('div',{style:{flex:1}},h('input',{value:name,onChange:function(e){setName(e.target.value);},placeholder:'e.g. Weddings, Portraits, Editorial\u2026',onKeyDown:function(e){if(e.key==='Enter')add();}})),
+          h('button',{className:'btn btn-gold',style:{whiteSpace:'nowrap'},onClick:add},'Add Category')
+        )
+      ),
+      loading ? h('div',{className:'loading'},h(Spin),'Loading\u2026')
+      : cats.length===0 ? h('p',{style:{color:'var(--muted)',fontSize:13}},'No categories yet. Add one above.')
+      : cats.map(function(c){
+          return h('div',{className:'acard',key:c.id,style:{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'11px 18px'}},
+            h('span',{style:{fontSize:15}},c.name),
+            h('button',{className:'btn btn-red',onClick:function(){del(c.id,c.name);}},'\u{1F5D1}\uFE0F Delete')
+          );
+        })
+    );
+  }
+
+  /* ── Admin: Portfolio ── */
+  function AdminPortfolio(){
+    var _ph=useState([]); var photos=_ph[0]; var setPhotos=_ph[1];
+    var _ca=useState([]); var cats=_ca[0]; var setCats=_ca[1];
+    var _fi=useState(null); var file=_fi[0]; var setFile=_fi[1];
+    var _pr=useState(''); var preview=_pr[0]; var setPreview=_pr[1];
+    var _cap=useState(''); var caption=_cap[0]; var setCaption=_cap[1];
+    var _cat=useState(''); var cat=_cat[0]; var setCat=_cat[1];
+    var _b=useState(false); var busy=_b[0]; var setBusy=_b[1];
+    var _pg=useState(0); var prog=_pg[0]; var setProg=_pg[1];
+    var _m=useState({type:'',text:''}); var msg=_m[0]; var setMsg=_m[1];
+    var _l=useState(true); var loading=_l[0]; var setLoading=_l[1];
+
+    useEffect(function(){load();},[]);
+    function load(){
+      Promise.all([dbGet('portfolio_photos'),dbGetAsc('photo_categories')]).then(function(r){
+        setPhotos(r[0]);setCats(r[1]);setLoading(false);
+      });
+    }
+    function pickFile(f){setFile(f);setPreview(URL.createObjectURL(f));}
+    function add(){
+      if(!file){setMsg({type:'error',text:'Please select an image file.'});return;}
+      setMsg({type:'',text:''});setBusy(true);setProg(20);
+      uploadFile(file,'portfolio').then(function(r){
+        setProg(70);
+        return dbInsert('portfolio_photos',{image_url:r.url,storage_path:r.storagePath,caption:caption,category:cat||null});
+      }).then(function(r){
+        if(r&&r.error) throw r.error;
+        setProg(100);setMsg({type:'success',text:'Photo uploaded!'});
+        setFile(null);setPreview('');setCaption('');setCat('');
+        setTimeout(function(){setProg(0);},700);load();setBusy(false);
+      }).catch(function(e){setMsg({type:'error',text:e.message});setProg(0);setBusy(false);});
+    }
+    function del(photo){
+      if(!confirm('Permanently delete this photo?')) return;
+      var p1=photo.storage_path&&sb?sb.storage.from('portfolio').remove([photo.storage_path]):Promise.resolve();
+      p1.then(function(){return dbDelete('portfolio_photos',photo.id);}).then(load);
+    }
+    return h('div',null,
+      h('h3',{style:{fontSize:'1.4rem',marginBottom:10}},'Portfolio Photos'),
+      h(Msg,{type:msg.type,text:msg.text}),
+      h('div',{className:'acard'},
+        h('h4',{style:{marginBottom:14}},'Upload New Photo'),
+        h(FileUpload,{onFile:pickFile,preview:preview}),
+        prog>0 && h('div',{className:'pbar'},h('div',{className:'pbar-fill',style:{width:prog+'%'}})),
+        h('div',{className:'frow',style:{marginTop:12}},
+          h('div',{className:'fgroup',style:{marginBottom:0}},h('label',null,'Caption'),h('input',{value:caption,onChange:function(e){setCaption(e.target.value);},placeholder:'Optional caption'})),
+          h('div',{className:'fgroup',style:{marginBottom:0}},h('label',null,'Category'),
+            h('select',{value:cat,onChange:function(e){setCat(e.target.value);}},
+              [h('option',{key:'',value:''},'\u2014 None \u2014')].concat(cats.map(function(c){return h('option',{key:c.id,value:c.name},c.name);}))
+            )
+          )
+        ),
+        cats.length===0 && h('p',{style:{fontSize:12,color:'var(--muted)',marginTop:8}},'\uD83D\uDCA1 Create categories in the Categories tab first.'),
+        h('button',{className:'btn btn-gold',style:{marginTop:12},onClick:add,disabled:busy},
+          busy ? [h(Spin),'Uploading\u2026'] : 'Upload Photo'
+        )
+      ),
+      loading ? h('div',{className:'loading'},h(Spin),'Loading\u2026')
+      : photos.length===0 ? h('p',{style:{color:'var(--muted)',fontSize:13}},'No photos yet.')
+      : h('div',{className:'aphoto-grid'},
+          photos.map(function(photo){
+            return h('div',{className:'aphoto-item',key:photo.id},
+              h('img',{src:photo.image_url,alt:photo.caption||''}),
+              h('div',{className:'aphoto-meta'},
+                photo.category && h('span',null,photo.category),
+                photo.caption  && h('span',{style:{color:'rgba(255,255,255,.65)'}},photo.caption)
+              ),
+              h('button',{className:'del-btn',title:'Delete photo',onClick:function(){del(photo);}},'✕')
+            );
+          })
+        )
+    );
+  }
+
+  /* ── Admin: Personalities ── */
+  function AdminPersonalities(){
+    var blank={name:'',role:'',summary:'',bio:'',quote:'',detail:'',image_url:'',storage_path:null};
+    var _pe=useState([]); var people=_pe[0]; var setPeople=_pe[1];
+    var _f=useState(blank); var form=_f[0]; var setForm=_f[1];
+    var _fi=useState(null); var file=_fi[0]; var setFile=_fi[1];
+    var _pr=useState(''); var preview=_pr[0]; var setPreview=_pr[1];
+    var _b=useState(false); var busy=_b[0]; var setBusy=_b[1];
+    var _pg=useState(0); var prog=_pg[0]; var setProg=_pg[1];
+    var _m=useState({type:'',text:''}); var msg=_m[0]; var setMsg=_m[1];
+    var _l=useState(true); var loading=_l[0]; var setLoading=_l[1];
+    var _ed=useState(null); var editing=_ed[0]; var setEditing=_ed[1];
+    var _vg=useState(null); var viewingGallery=_vg[0]; var setViewingGallery=_vg[1];
+
+    useEffect(function(){load();},[]);
+    function load(){dbGet('personalities').then(function(d){setPeople(d);setLoading(false);});}
+    function ch(e){var n=e.target.name,v=e.target.value;setForm(function(x){var o=Object.assign({},x);o[n]=v;return o;});}
+    function pickFile(f){setFile(f);setPreview(URL.createObjectURL(f));}
+
+    function save(){
+      if(!form.name||!form.summary){setMsg({type:'error',text:'Name and summary are required.'});return;}
+      setMsg({type:'',text:''});setBusy(true);setProg(20);
+      var p1 = file ? uploadFile(file,'personalities') : Promise.resolve({url:form.image_url||'', storagePath:form.storage_path||null});
+      p1.then(function(r){
+        setProg(60);
+        var payload = Object.assign({}, form, {image_url:r.url, storage_path:r.storagePath});
+        return editing ? dbUpdate('personalities',editing,payload) : dbInsert('personalities',payload);
+      }).then(function(r){
+        if(r&&r.error) throw r.error;
+        setMsg({type:'success',text:editing?'Updated!':'Personality added!'});
+        setProg(100);setTimeout(function(){setProg(0);},700);
+        setForm(blank);setFile(null);setPreview('');setEditing(null);setBusy(false);load();
+      }).catch(function(e){setMsg({type:'error',text:e.message});setBusy(false);setProg(0);});
+    }
+
+    function edit(person){
+      setForm({name:person.name||'',role:person.role||'',summary:person.summary||'',bio:person.bio||'',quote:person.quote||'',detail:person.detail||'',image_url:person.image_url||'',storage_path:person.storage_path||null});
+      setPreview(person.image_url||'');setEditing(person.id);
+    }
+    function del(person){
+      if(!confirm('Delete this personality? All gallery photos will also be deleted.')) return;
+      // Note: Supabase cascade handles DB, but we should ideally cleanup Storage too.
+      // For simplicity here, we delete the main portrait.
+      var p1 = person.storage_path && sb ? sb.storage.from('personalities').remove([person.storage_path]) : Promise.resolve();
+      p1.then(function(){return dbDelete('personalities',person.id);}).then(load);
+    }
+
+    if(viewingGallery) return h(AdminPersonalityGallery, {person:viewingGallery, onBack:function(){setViewingGallery(null);}});
+
+    var FIELDS=[
+      {n:'name',l:'Name *',area:false},{n:'role',l:'Role / Title',area:false},
+      {n:'summary',l:'Brief Summary *',area:false},{n:'bio',l:'Biography',area:true},
+      {n:'quote',l:'Featured Quote',area:false},{n:'detail',l:'Extended Detail',area:true},
+    ];
+    return h('div',null,
+      h('h3',{style:{fontSize:'1.4rem',marginBottom:10}},'Personalities'),
+      h(Msg,{type:msg.type,text:msg.text}),
+      h('div',{className:'acard'},
+        h('h4',{style:{marginBottom:14}},editing?'Edit Personality':'Add New Personality'),
+        h('div',{className:'fgroup'},h('label',null,'Portrait Photo'),
+          h(FileUpload,{onFile:pickFile,preview:preview,label:'Click to browse or drop a portrait'}),
+          prog>0&&h('div',{className:'pbar'},h('div',{className:'pbar-fill',style:{width:prog+'%'}}))
+        ),
+        FIELDS.map(function(field){
+          return h('div',{className:'fgroup',key:field.n},
+            h('label',null,field.l),
+            field.area
+              ? h('textarea',{name:field.n,value:form[field.n],onChange:ch})
+              : h('input',{name:field.n,value:form[field.n],onChange:ch})
+          );
+        }),
+        h('div',{style:{display:'flex',gap:10}},
+          h('button',{className:'btn btn-gold',onClick:save,disabled:busy},
+            busy?[h(Spin),'Saving\u2026']:editing?'Update':'Add Personality'
+          ),
+          editing && h('button',{className:'btn btn-outline btn-sm',onClick:function(){setEditing(null);setForm(blank);setFile(null);setPreview('');}}, 'Cancel')
+        )
+      ),
+      loading ? h('div',{className:'loading'},h(Spin),'Loading\u2026')
+      : people.map(function(person){
+          return h('div',{className:'acard',key:person.id,style:{display:'flex',gap:14,alignItems:'flex-start'}},
+            person.image_url&&h('img',{src:person.image_url,alt:person.name,style:{width:72,height:72,objectFit:'cover',flexShrink:0}}),
+            h('div',{style:{flex:1}},
+              h('h4',null,person.name),
+              person.role&&h('div',{style:{fontSize:12,color:'var(--gold)',marginBottom:3}},person.role),
+              h('div',{className:'meta'},person.summary)
+            ),
+            h('div',{style:{display:'flex',flexDirection:'column',gap:8,flexShrink:0}},
+              h('div',{style:{display:'flex',gap:8}},
+                h('button',{className:'btn btn-outline btn-sm',onClick:function(){edit(person);}},'Edit'),
+                h('button',{className:'btn btn-red btn-sm',onClick:function(){del(person);}},'Delete')
+              ),
+              h('button',{className:'btn btn-dark btn-sm',style:{width:'100%'},onClick:function(){setViewingGallery(person);}},'\u{1F5BC}\uFE0F Manage Gallery')
+            )
+          );
+        })
+    );
+  }
+
+  /* ── Admin: Personality Gallery ── */
+  function AdminPersonalityGallery(p){
+    var _g=useState([]); var gallery=_g[0]; var setGallery=_g[1];
+    var _f=useState([]); var files=_f[0]; var setFiles=_f[1];
+    var _pr=useState(''); var preview=_pr[0]; var setPreview=_pr[1];
+    var _b=useState(false); var busy=_b[0]; var setBusy=_b[1];
+    var _pg=useState(0); var prog=_pg[0]; var setProg=_pg[1];
+    var _m=useState({type:'',text:''}); var msg=_m[0]; var setMsg=_m[1];
+    var _l=useState(true); var loading=_l[0]; var setLoading=_l[1];
+
+    useEffect(function(){load();},[]);
+    function load(){
+      if(!sb) return;
+      sb.from('personality_gallery').select('*').eq('personality_id',p.person.id).order('created_at',{ascending:false})
+        .then(function(r){setGallery(r.data||[]);setLoading(false);});
+    }
+    function pickFiles(fs){
+      setFiles(fs);
+      if(fs.length > 0) setPreview(URL.createObjectURL(fs[0]));
+    }
+    function add(){
+      if(!files.length){setMsg({type:'error',text:'Please select at least one image.'});return;}
+      setMsg({type:'',text:''});setBusy(true);setProg(5);
+      
+      var total = files.length;
+      var completed = 0;
+      var errors = [];
+
+      function uploadNext(index) {
+        if (index >= total) {
+          setProg(100);
+          if (errors.length > 0) {
+            setMsg({type:'error', text: 'Uploaded with ' + errors.length + ' errors.'});
+          } else {
+            setMsg({type:'success', text: 'All ' + total + ' photos added to gallery!'});
+          }
+          setFiles([]); setPreview('');
+          setTimeout(function(){setProg(0);}, 700);
+          load(); setBusy(false);
+          return;
+        }
+
+        var file = files[index];
+        uploadFile(file, 'personalities').then(function(r){
+          return dbInsert('personality_gallery', {personality_id:p.person.id, image_url:r.url, storage_path:r.storagePath});
+        }).then(function(r){
+          if(r && r.error) throw r.error;
+          completed++;
+          setProg(Math.round((completed / total) * 100));
+          uploadNext(index + 1);
+        }).catch(function(e){
+          errors.push(file.name + ': ' + e.message);
+          completed++;
+          setProg(Math.round((completed / total) * 100));
+          uploadNext(index + 1);
+        });
+      }
+
+      uploadNext(0);
+    }
+    function del(photo){
+      if(!confirm('Remove this photo from gallery?')) return;
+      var p1 = photo.storage_path && sb ? sb.storage.from('personalities').remove([photo.storage_path]) : Promise.resolve();
+      p1.then(function(){return dbDelete('personality_gallery',photo.id);}).then(load);
+    }
+
+    return h('div',null,
+      h('div',{style:{display:'flex',alignItems:'center',gap:12,marginBottom:18}},
+        h('button',{className:'btn btn-outline btn-sm',onClick:p.onBack},'\u2190 Back'),
+        h('h3',{style:{fontSize:'1.4rem'}},'Gallery: '+p.person.name)
+      ),
+      h(Msg,{type:msg.type,text:msg.text}),
+      h('div',{className:'acard'},
+        h('h4',{style:{marginBottom:14}},'Add Gallery Photos'),
+        h(FileUpload,{onFiles:pickFiles,preview:preview,multiple:true}),
+        prog>0 && h('div',{className:'pbar'},h('div',{className:'pbar-fill',style:{width:prog+'%'}})),
+        h('button',{className:'btn btn-gold',style:{marginTop:12},onClick:add,disabled:busy},
+          busy ? [h(Spin),'Uploading (' + prog + '%)\u2026'] : 'Upload to Gallery'
+        )
+      ),
+      loading ? h('div',{className:'loading'},h(Spin),'Loading\u2026')
+      : gallery.length===0 ? h('p',{style:{color:'var(--muted)',fontSize:13}},'No gallery photos yet.')
+      : h('div',{className:'aphoto-grid'},
+          gallery.map(function(photo){
+            return h('div',{className:'aphoto-item',key:photo.id},
+              h('img',{src:photo.image_url,alt:''}),
+              h('button',{className:'del-btn',title:'Delete photo',onClick:function(){del(photo);}},'✕')
+            );
+          })
+        )
+    );
+  }
+
+  /* ── Admin: Bookings ── */
+  function AdminBookings(){
+    var _b=useState([]); var bookings=_b[0]; var setBookings=_b[1];
+    var _l=useState(true); var loading=_l[0]; var setLoading=_l[1];
+    useEffect(function(){load();},[]);
+    function load(){
+      if(!configured){setLoading(false);return;}
+      dbGet('bookings').then(function(d){setBookings(d);setLoading(false);});
+    }
+    function confirmBooking(id){
+      dbUpdate('bookings',id,{status:'confirmed'}).then(load);
+    }
+    function del(id){
+      if(!confirm('Delete this booking?')) return;
+      dbDelete('bookings',id).then(load);
+    }
+    if(loading) return h('div',{className:'loading'},h(Spin),'Loading\u2026');
+    return h('div',null,
+      h('h3',{style:{fontSize:'1.4rem',marginBottom:10}},'Booking Requests ('+bookings.length+')'),
+      !configured&&h('p',{style:{color:'var(--muted)',fontSize:13,marginBottom:14}},'Configure Supabase to view bookings.'),
+      bookings.length===0&&configured&&h('p',{style:{color:'var(--muted)',fontSize:13}},'No bookings yet.'),
+      bookings.map(function(b){
+        var isConfirmed = b.status === 'confirmed';
+        return h('div',{className:'acard',key:b.id, style:isConfirmed?{borderLeft:'4px solid var(--gold)'}:{}},
+          h('div',{style:{display:'flex',justifyContent:'space-between',flexWrap:'wrap',gap:10}},
+            h('div',null,
+              h('div',{style:{display:'flex',alignItems:'center',gap:8}},
+                h('h4',null,b.name),
+                isConfirmed && h('span',{style:{fontSize:10,background:'var(--gold)',color:'#fff',padding:'2px 6px',borderRadius:3,textTransform:'uppercase'}},'Confirmed')
+              ),
+              h('div',{className:'meta',style:{marginTop:3}},b.email+(b.phone?' \u00B7 '+b.phone:'')),
+              h('div',{style:{marginTop:8,display:'flex',gap:10,flexWrap:'wrap'}},
+                h('span',{style:{background:'var(--cream)',padding:'3px 10px',fontSize:11,letterSpacing:'.1em'}},b.service),
+                b.preferred_date&&h('span',{style:{fontSize:12,color:'var(--muted)'}},b.preferred_date)
+              ),
+              b.message&&h('p',{style:{marginTop:8,fontSize:13,color:'var(--muted)',lineHeight:1.7,maxWidth:480}},b.message)
+            ),
+            h('div',{style:{display:'flex',flexDirection:'column',alignItems:'flex-end',gap:8}},
+              h('div',{style:{fontSize:11,color:'var(--muted)',whiteSpace:'nowrap'}},
+                new Date(b.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+              ),
+              h('div',{style:{display:'flex',gap:8}},
+                !isConfirmed && h('button',{className:'btn btn-outline btn-sm',onClick:function(){confirmBooking(b.id);}},'Confirm'),
+                h('button',{className:'btn btn-red btn-sm',onClick:function(){del(b.id);}},'Delete')
+              )
+            )
+          )
+        );
+      })
+    );
+  }
+
+  /* ═══ APP ROOT ═══ */
+  function App(){
+    var _p=useState('home'); var page=_p[0]; var setPage=_p[1];
+    var _s=useState(null); var selected=_s[0]; var setSelected=_s[1];
+    var showNav=page!=='admin';
+    return h('div',null,
+      !configured && h(ConfigBanner),
+      showNav && h(Nav,{page:page,setPage:setPage}),
+      page==='home'          && h(HomePage,{setPage:setPage}),
+      page==='about'         && h(AboutPage,{setPage:setPage}),
+      page==='portfolio'     && h(PortfolioPage),
+      page==='personalities' && h(PersonalitiesPage,{setPage:setPage,setSelected:setSelected}),
+      page==='detail'        && h(DetailPage,{person:selected,setPage:setPage}),
+      page==='booking'       && h(BookingPage,{setPage:setPage}),
+      page==='admin'         && h(AdminPage),
+      showNav && h('div',{
+        style:{textAlign:'center',padding:'8px',background:'var(--cream)',fontSize:11,color:'var(--muted)',letterSpacing:'.1em',cursor:'pointer'},
+        onClick:function(){setPage('admin');}
+      },'Admin \u00B7')
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+})();
+</script>
+</body>
+</html>
