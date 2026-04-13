@@ -1,7 +1,7 @@
 var CFG = {
-  url:  'https://kcasabxrszhtjmmqifof.supabase.co',
-  key:  'sb_publishable_CmauUxCsoigTixtPOWdReg_JeaodxPt',
-  pass: 'admin123'
+  url:  '__SUPABASE_URL__',
+  key:  '__SUPABASE_KEY__',
+  pass: '__ADMIN_PASS__'
 };
 
 var h = React.createElement;
