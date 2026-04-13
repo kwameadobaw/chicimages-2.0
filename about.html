@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>About - Lumière Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="shared.js"></script>
+<script>
+(function(){
+  var SVCS=[
+    {t:'Wedding & Events',d:'Full-day coverage of your most cherished moments, from intimate ceremonies to grand celebrations.'},
+    {t:'Portrait Sessions',d:'Individual and family portraits that reveal character, emotion and the quiet beauty of the everyday.'},
+    {t:'Editorial & Brand',d:'Creative direction and photography for brands, magazines and campaigns that demand distinction.'},
+    {t:'Personality Spotlights',d:'In-depth visual storytelling sessions for public figures, artists and change-makers.'},
+    {t:'Corporate Events',d:'Professional coverage of conferences, launches and corporate gatherings across Ghana and beyond.'},
+    {t:'Fine Art Prints',d:'Museum-quality fine art prints available in limited editions for collectors and interior designers.'},
+  ];
+
+  function AboutPage(){
+    return h('div',{className:'page'},
+      h(Nav),
+      h('div',{className:'section'},
+        h('div',{className:'about-grid'},
+          h('div',{className:'about-img'},
+            h('img',{src:'Kwame.jpg',alt:'Photographer Portrait',style:{width:'100%',height:'100%',objectFit:'cover'}})
+          ),
+          h('div',null,
+            h('span',{className:'sec-label'},'About the Artist'),
+            h('h2',{className:'sec-title'},'Kwame Adobaw'),
+            h('div',{className:'divider'}),
+            h('p',{className:'sec-body',style:{marginBottom:14}},'I am a visual storyteller rooted in Accra and reaching across the continent. My work is shaped by a deep belief that light is the truest language of emotion.'),
+            h('p',{className:'sec-body',style:{marginBottom:14}},'With over twelve years behind the lens, I have documented weddings, crafted editorial campaigns for international fashion houses, and created portrait series exhibited in Lagos, Nairobi and Paris.'),
+            h('p',{className:'sec-body'},'My approach is patient, observant and collaborative. I seek the unguarded moment and hold it in time.'),
+            h('div',{style:{marginTop:26}},h('button',{className:'btn btn-dark',onClick:function(){window.location.href='booking.html';}},'\u2709\uFE0F\u00A0Work with Me'))
+          )
+        )
+      ),
+      h('div',{style:{background:'var(--cream)',padding:'1px 0'}},
+        h('div',{className:'section'},
+          h('span',{className:'sec-label'},'What I Offer'),
+          h('h2',{className:'sec-title'},'Services'),
+          h('div',{className:'svc-grid'},
+            SVCS.map(function(s,i){return h('div',{className:'svc-card',key:i},h('h4',null,s.t),h('p',null,s.d));})
+          )
+        )
+      ),
+      h(Footer),
+      h(AdminLink)
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(AboutPage));
+})();
+</script>
+</body>
+</html>

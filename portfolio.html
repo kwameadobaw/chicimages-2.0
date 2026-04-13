@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Portfolio - Lumière Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="shared.js"></script>
+<script>
+(function(){
+  function PortfolioPage(){
+    var _p=useState([]); var photos=_p[0]; var setPhotos=_p[1];
+    var _c=useState([]); var cats=_c[0]; var setCats=_c[1];
+    var _f=useState('All'); var filter=_f[0]; var setFilter=_f[1];
+    var _l=useState(true); var loading=_l[0]; var setLoading=_l[1];
+
+    useEffect(function(){
+      if(!configured){setLoading(false);return;}
+      Promise.all([dbGet('portfolio_photos'),dbGetAsc('photo_categories')]).then(function(r){
+        setPhotos(r[0]); setCats(r[1]); setLoading(false);
+      });
+    },[]);
+
+    var shown = filter==='All' ? photos : photos.filter(function(p){return p.category===filter;});
+
+    return h('div',{className:'page'},
+      h(Nav),
+      h('div',{className:'section'},
+        h('span',{className:'sec-label'},'The Work'),
+        h('h2',{className:'sec-title'},'Portfolio'),
+        h('p',{className:'sec-body'},'A curated selection spanning weddings, portraits, editorial and fine art.'),
+        !loading && cats.length>0 && h('div',{className:'filter-bar'},
+          [h('button',{key:'all',className:'fbtn'+(filter==='All'?' active':''),onClick:function(){setFilter('All');}},  'All')]
+          .concat(cats.map(function(c){
+            return h('button',{key:c.id,className:'fbtn'+(filter===c.name?' active':''),onClick:function(){setFilter(c.name);}},c.name);
+          }))
+        ),
+        loading ? h('div',{className:'loading'},h(Spin),'Loading gallery\u2026')
+        : !configured ? h('div',{className:'loading'},'Configure Supabase credentials to see photos.')
+        : shown.length===0 ? h('div',{className:'loading'},filter==='All'?'No photos yet. Upload some in the admin panel.':'No photos in "'+filter+'" yet.')
+        : h('div',{className:'pgrid'},
+            shown.map(function(p){
+              return h('div',{className:'pitem',key:p.id},
+                h('img',{src:p.image_url,alt:p.caption||'photo',loading:'lazy'}),
+                h('div',{className:'poverlay'},
+                  p.category && h('span',{className:'ov-cat'},p.category),
+                  p.caption  && h('span',{className:'ov-cap'},p.caption)
+                )
+              );
+            })
+          )
+      ),
+      h(Footer),
+      h(AdminLink)
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(PortfolioPage));
+})();
+</script>
+</body>
+</html>

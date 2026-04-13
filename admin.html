@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Admin - Lumière Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="shared.js"></script>
+<script>
+(function(){
+  function AdminPage(){
+    var _a=useState(false); var authed=_a[0]; var setAuthed=_a[1];
+    var _p=useState(''); var pw=_p[0]; var setPw=_p[1];
+    var _e=useState(''); var err=_e[0]; var setErr=_e[1];
+    var _t=useState('categories'); var tab=_t[0]; var setTab=_t[1];
+
+    function login(){pw===CFG.pass?setAuthed(true):setErr('Incorrect password.');}
+
+    if(!authed) return h('div',{className:'page'},
+      h(Nav),
+      h('div',{className:'admin-login'},
+        h('h2',{style:{fontSize:'1.9rem',marginBottom:7}},'Admin'),
+        h('p',{style:{fontSize:14,color:'var(--muted)',marginBottom:18}},'Enter your password to access the control panel.'),
+        h(Msg,{type:'error',text:err}),
+        h('div',{className:'fgroup'},h('label',null,'Password'),
+          h('input',{type:'password',value:pw,onChange:function(e){setPw(e.target.value);},onKeyDown:function(e){if(e.key==='Enter')login();},placeholder:'\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022'})
+        ),
+        h('button',{className:'btn btn-dark',style:{width:'100%',marginTop:8},onClick:login},'Enter')
+      ),
+      h(Footer)
+    );
+
+    var TABS=[{k:'categories',l:'Categories'},{k:'portfolio',l:'Portfolio'},{k:'personalities',l:'Personalities'},{k:'bookings',l:'Bookings'}];
+    return h('div',{className:'page'},
+      h(Nav),
+      h('div',{className:'admin-wrap'},
+        h('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:22,flexWrap:'wrap',gap:12}},
+          h('div',null,h('span',{className:'sec-label'},'Control Panel'),h('h2',{className:'sec-title',style:{fontSize:'2rem'}},'Admin Dashboard')),
+          h('button',{className:'btn btn-outline btn-sm',onClick:function(){setAuthed(false);}},'Sign Out')
+        ),
+        h('div',{className:'admin-tabs'},
+          TABS.map(function(t){return h('button',{key:t.k,className:'atab'+(tab===t.k?' active':''),onClick:function(){setTab(t.k);}},t.l);})
+        ),
+        tab==='categories'    && h(AdminCats),
+        tab==='portfolio'     && h(AdminPortfolio),
+        tab==='personalities' && h(AdminPersonalities),
+        tab==='bookings'      && h(AdminBookings)
+      ),
+      h(Footer)
+    );
+  }
+
+  /* ── Admin: Categories ── */
+  function AdminCats(){
+    var _c=useState([]); var cats=_c[0]; var setCats=_c[1];
+    var _n=useState(''); var name=_n[0]; var setName=_n[1];
+    var _m=useState({type:'',text:''}); var msg=_m[0]; var setMsg=_m[1];
+    var _l=useState(true); var loading=_l[0]; var setLoading=_l[1];
+    useEffect(function(){load();},[]);
+    function load(){dbGetAsc('photo_categories').then(function(d){setCats(d);setLoading(false);});}
+    function add(){
+      if(!name.trim()){setMsg({type:'error',text:'Category name is required.'});return;}
+      dbInsert('photo_categories',{name:name.trim()}).then(function(r){
+        if(r.error){setMsg({type:'error',text:r.error.message});return;}
+        setMsg({type:'success',text:'Category added!'});setName('');load();
+      });
+    }
+    function del(id,n){
+      if(!confirm('Delete "'+n+'"? Photos tagged with it will lose the category.')) return;
+      dbDelete('photo_categories',id).then(load);
+    }
+    return h('div',null,
+      h('h3',{style:{fontSize:'1.4rem',marginBottom:10}},'Photo Categories'),
+      h('p',{style:{fontSize:13,color:'var(--muted)',marginBottom:16}},'Create categories here first, then assign them when uploading portfolio photos.'),
+      h(Msg,{type:msg.type,text:msg.text}),
+      h('div',{className:'acard'},
+        h('h4',{style:{marginBottom:14}},'Add New Category'),
+        h('div',{style:{display:'flex',gap:10}},
+          h('div',{style:{flex:1}},h('input',{value:name,onChange:function(e){setName(e.target.value);},placeholder:'e.g. Weddings, Portraits, Editorial\u2026',onKeyDown:function(e){if(e.key==='Enter')add();}})),
+          h('button',{className:'btn btn-gold',style:{whiteSpace:'nowrap'},onClick:add},'Add Category')
+        )
+      ),
+      loading ? h('div',{className:'loading'},h(Spin),'Loading\u2026')
+      : cats.length===0 ? h('p',{style:{color:'var(--muted)',fontSize:13}},'No categories yet. Add one above.')
+      : cats.map(function(c){
+          return h('div',{className:'acard',key:c.id,style:{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'11px 18px'}},
+            h('span',{style:{fontSize:15}},c.name),
+            h('button',{className:'btn btn-red',onClick:function(){del(c.id,c.name);}},'\u{1F5D1}\uFE0F Delete')
+          );
+        })
+    );
+  }
+
+  /* ── Admin: Portfolio ── */
+  function AdminPortfolio(){
+    var _ph=useState([]); var photos=_ph[0]; var setPhotos=_ph[1];
+    var _ca=useState([]); var cats=_ca[0]; var setCats=_ca[1];
+    var _fi=useState(null); var file=_fi[0]; var setFile=_fi[1];
+    var _pr=useState(''); var preview=_pr[0]; var setPreview=_pr[1];
+    var _cap=useState(''); var caption=_cap[0]; var setCaption=_cap[1];
+    var _cat=useState(''); var cat=_cat[0]; var setCat=_cat[1];
+    var _b=useState(false); var busy=_b[0]; var setBusy=_b[1];
+    var _pg=useState(0); var prog=_pg[0]; var setProg=_pg[1];
+    var _m=useState({type:'',text:''}); var msg=_m[0]; var setMsg=_m[1];
+    var _l=useState(true); var loading=_l[0]; var setLoading=_l[1];
+
+    useEffect(function(){load();},[]);
+    function load(){
+      Promise.all([dbGet('portfolio_photos'),dbGetAsc('photo_categories')]).then(function(r){
+        setPhotos(r[0]);setCats(r[1]);setLoading(false);
+      });
+    }
+    function pickFile(f){setFile(f);setPreview(URL.createObjectURL(f));}
+    function add(){
+      if(!file){setMsg({type:'error',text:'Please select an image file.'});return;}
+      setMsg({type:'',text:''});setBusy(true);setProg(20);
+      uploadFile(file,'portfolio').then(function(r){
+        setProg(70);
+        return dbInsert('portfolio_photos',{image_url:r.url,storage_path:r.storagePath,caption:caption,category:cat||null});
+      }).then(function(r){
+        if(r&&r.error) throw r.error;
+        setProg(100);setMsg({type:'success',text:'Photo uploaded!'});
+        setFile(null);setPreview('');setCaption('');setCat('');
+        setTimeout(function(){setProg(0);},700);load();setBusy(false);
+      }).catch(function(e){setMsg({type:'error',text:e.message});setProg(0);setBusy(false);});
+    }
+    function del(photo){
+      if(!confirm('Permanently delete this photo?')) return;
+      var p1=photo.storage_path&&sb?sb.storage.from('portfolio').remove([photo.storage_path]):Promise.resolve();
+      p1.then(function(){return dbDelete('portfolio_photos',photo.id);}).then(load);
+    }
+    return h('div',null,
+      h('h3',{style:{fontSize:'1.4rem',marginBottom:10}},'Portfolio Photos'),
+      h(Msg,{type:msg.type,text:msg.text}),
+      h('div',{className:'acard'},
+        h('h4',{style:{marginBottom:14}},'Upload New Photo'),
+        h(FileUpload,{onFile:pickFile,preview:preview}),
+        prog>0 && h('div',{className:'pbar'},h('div',{className:'pbar-fill',style:{width:prog+'%'}})),
+        h('div',{className:'frow',style:{marginTop:12}},
+          h('div',{className:'fgroup',style:{marginBottom:0}},h('label',null,'Caption'),h('input',{value:caption,onChange:function(e){setCaption(e.target.value);},placeholder:'Optional caption'})),
+          h('div',{className:'fgroup',style:{marginBottom:0}},h('label',null,'Category'),
+            h('select',{value:cat,onChange:function(e){setCat(e.target.value);}},
+              [h('option',{key:'',value:''},'\u2014 None \u2014')].concat(cats.map(function(c){return h('option',{key:c.id,value:c.name},c.name);}))
+            )
+          )
+        ),
+        cats.length===0 && h('p',{style:{fontSize:12,color:'var(--muted)',marginTop:8}},'\uD83D\uDCA1 Create categories in the Categories tab first.'),
+        h('button',{className:'btn btn-gold',style:{marginTop:12},onClick:add,disabled:busy},
+          busy ? [h(Spin),'Uploading\u2026'] : 'Upload Photo'
+        )
+      ),
+      loading ? h('div',{className:'loading'},h(Spin),'Loading\u2026')
+      : photos.length===0 ? h('p',{style:{color:'var(--muted)',fontSize:13}},'No photos yet.')
+      : h('div',{className:'aphoto-grid'},
+          photos.map(function(photo){
+            return h('div',{className:'aphoto-item',key:photo.id},
+              h('img',{src:photo.image_url,alt:photo.caption||''}),
+              h('div',{className:'aphoto-meta'},
+                photo.category && h('span',null,photo.category),
+                photo.caption  && h('span',{style:{color:'rgba(255,255,255,.65)'}},photo.caption)
+              ),
+              h('button',{className:'del-btn',title:'Delete photo',onClick:function(){del(photo);}},'✕')
+            );
+          })
+        )
+    );
+  }
+
+  /* ── Admin: Personalities ── */
+  function AdminPersonalities(){
+    var blank={name:'',role:'',summary:'',bio:'',quote:'',detail:'',image_url:'',storage_path:null};
+    var _pe=useState([]); var people=_pe[0]; var setPeople=_pe[1];
+    var _f=useState(blank); var form=_f[0]; var setForm=_f[1];
+    var _fi=useState(null); var file=_fi[0]; var setFile=_fi[1];
+    var _pr=useState(''); var preview=_pr[0]; var setPreview=_pr[1];
+    var _b=useState(false); var busy=_b[0]; var setBusy=_b[1];
+    var _pg=useState(0); var prog=_pg[0]; var setProg=_pg[1];
+    var _m=useState({type:'',text:''}); var msg=_m[0]; var setMsg=_m[1];
+    var _l=useState(true); var loading=_l[0]; var setLoading=_l[1];
+    var _ed=useState(null); var editing=_ed[0]; var setEditing=_ed[1];
+    var _vg=useState(null); var viewingGallery=_vg[0]; var setViewingGallery=_vg[1];
+
+    useEffect(function(){load();},[]);
+    function load(){dbGet('personalities').then(function(d){setPeople(d);setLoading(false);});}
+    function ch(e){var n=e.target.name,v=e.target.value;setForm(function(x){var o=Object.assign({},x);o[n]=v;return o;});}
+    function pickFile(f){setFile(f);setPreview(URL.createObjectURL(f));}
+
+    function save(){
+      if(!form.name||!form.summary){setMsg({type:'error',text:'Name and summary are required.'});return;}
+      setMsg({type:'',text:''});setBusy(true);setProg(20);
+      var p1 = file ? uploadFile(file,'personalities') : Promise.resolve({url:form.image_url||'', storagePath:form.storage_path||null});
+      p1.then(function(r){
+        setProg(60);
+        var payload = Object.assign({}, form, {image_url:r.url, storage_path:r.storagePath});
+        return editing ? dbUpdate('personalities',editing,payload) : dbInsert('personalities',payload);
+      }).then(function(r){
+        if(r&&r.error) throw r.error;
+        setMsg({type:'success',text:editing?'Updated!':'Personality added!'});
+        setProg(100);setTimeout(function(){setProg(0);},700);
+        setForm(blank);setFile(null);setPreview('');setEditing(null);setBusy(false);load();
+      }).catch(function(e){setMsg({type:'error',text:e.message});setBusy(false);setProg(0);});
+    }
+
+    function edit(person){
+      setForm({name:person.name||'',role:person.role||'',summary:person.summary||'',bio:person.bio||'',quote:person.quote||'',detail:person.detail||'',image_url:person.image_url||'',storage_path:person.storage_path||null});
+      setPreview(person.image_url||'');setEditing(person.id);
+    }
+    function del(person){
+      if(!confirm('Delete this personality? All gallery photos will also be deleted.')) return;
+      var p1 = person.storage_path && sb ? sb.storage.from('personalities').remove([person.storage_path]) : Promise.resolve();
+      p1.then(function(){return dbDelete('personalities',person.id);}).then(load);
+    }
+
+    if(viewingGallery) return h(AdminPersonalityGallery, {person:viewingGallery, onBack:function(){setViewingGallery(null);}});
+
+    var FIELDS=[
+      {n:'name',l:'Name *',area:false},{n:'role',l:'Role / Title',area:false},
+      {n:'summary',l:'Brief Summary *',area:false},{n:'bio',l:'Biography',area:true},
+      {n:'quote',l:'Featured Quote',area:false},{n:'detail',l:'Extended Detail',area:true},
+    ];
+    return h('div',null,
+      h('h3',{style:{fontSize:'1.4rem',marginBottom:10}},'Personalities'),
+      h(Msg,{type:msg.type,text:msg.text}),
+      h('div',{className:'acard'},
+        h('h4',{style:{marginBottom:14}},editing?'Edit Personality':'Add New Personality'),
+        h('div',{className:'fgroup'},h('label',null,'Portrait Photo'),
+          h(FileUpload,{onFile:pickFile,preview:preview,label:'Click to browse or drop a portrait'}),
+          prog>0&&h('div',{className:'pbar'},h('div',{className:'pbar-fill',style:{width:prog+'%'}}))
+        ),
+        FIELDS.map(function(field){
+          return h('div',{className:'fgroup',key:field.n},
+            h('label',null,field.l),
+            field.area
+              ? h('textarea',{name:field.n,value:form[field.n],onChange:ch})
+              : h('input',{name:field.n,value:form[field.n],onChange:ch})
+          );
+        }),
+        h('div',{style:{display:'flex',gap:10}},
+          h('button',{className:'btn btn-gold',onClick:save,disabled:busy},
+            busy?[h(Spin),'Saving\u2026']:editing?'Update':'Add Personality'
+          ),
+          editing && h('button',{className:'btn btn-outline btn-sm',onClick:function(){setEditing(null);setForm(blank);setFile(null);setPreview('');}}, 'Cancel')
+        )
+      ),
+      loading ? h('div',{className:'loading'},h(Spin),'Loading\u2026')
+      : people.map(function(person){
+          return h('div',{className:'acard',key:person.id,style:{display:'flex',gap:14,alignItems:'flex-start'}},
+            person.image_url&&h('img',{src:person.image_url,alt:person.name,style:{width:72,height:72,objectFit:'cover',flexShrink:0}}),
+            h('div',{style:{flex:1}},
+              h('h4',null,person.name),
+              person.role&&h('div',{style:{fontSize:12,color:'var(--gold)',marginBottom:3}},person.role),
+              h('div',{className:'meta'},person.summary)
+            ),
+            h('div',{style:{display:'flex',flexDirection:'column',gap:8,flexShrink:0}},
+              h('div',{style:{display:'flex',gap:8}},
+                h('button',{className:'btn btn-outline btn-sm',onClick:function(){edit(person);}},'Edit'),
+                h('button',{className:'btn btn-red btn-sm',onClick:function(){del(person);}},'Delete')
+              ),
+              h('button',{className:'btn btn-dark btn-sm',style:{width:'100%'},onClick:function(){setViewingGallery(person);}},'\u{1F5BC}\uFE0F Manage Gallery')
+            )
+          );
+        })
+    );
+  }
+
+  /* ── Admin: Personality Gallery ── */
+  function AdminPersonalityGallery(p){
+    var _g=useState([]); var gallery=_g[0]; var setGallery=_g[1];
+    var _f=useState([]); var files=_f[0]; var setFiles=_f[1];
+    var _pr=useState(''); var preview=_pr[0]; var setPreview=_pr[1];
+    var _b=useState(false); var busy=_b[0]; var setBusy=_b[1];
+    var _pg=useState(0); var prog=_pg[0]; var setProg=_pg[1];
+    var _m=useState({type:'',text:''}); var msg=_m[0]; var setMsg=_m[1];
+    var _l=useState(true); var loading=_l[0]; var setLoading=_l[1];
+
+    useEffect(function(){load();},[]);
+    function load(){
+      if(!sb) return;
+      sb.from('personality_gallery').select('*').eq('personality_id',p.person.id).order('created_at',{ascending:false})
+        .then(function(r){setGallery(r.data||[]);setLoading(false);});
+    }
+    function pickFiles(fs){
+      setFiles(fs);
+      if(fs.length > 0) setPreview(URL.createObjectURL(fs[0]));
+    }
+    function add(){
+      if(!files.length){setMsg({type:'error',text:'Please select at least one image.'});return;}
+      setMsg({type:'',text:''});setBusy(true);setProg(5);
+      
+      var total = files.length;
+      var completed = 0;
+      var errors = [];
+
+      function uploadNext(index) {
+        if (index >= total) {
+          setProg(100);
+          if (errors.length > 0) {
+            setMsg({type:'error', text: 'Uploaded with ' + errors.length + ' errors.'});
+          } else {
+            setMsg({type:'success', text: 'All ' + total + ' photos added to gallery!'});
+          }
+          setFiles([]); setPreview('');
+          setTimeout(function(){setProg(0);}, 700);
+          load(); setBusy(false);
+          return;
+        }
+
+        var file = files[index];
+        uploadFile(file, 'personalities').then(function(r){
+          return dbInsert('personality_gallery', {personality_id:p.person.id, image_url:r.url, storage_path:r.storagePath});
+        }).then(function(r){
+          if(r && r.error) throw r.error;
+          completed++;
+          setProg(Math.round((completed / total) * 100));
+          uploadNext(index + 1);
+        }).catch(function(e){
+          errors.push(file.name + ': ' + e.message);
+          completed++;
+          setProg(Math.round((completed / total) * 100));
+          uploadNext(index + 1);
+        });
+      }
+
+      uploadNext(0);
+    }
+    function del(photo){
+      if(!confirm('Remove this photo from gallery?')) return;
+      var p1 = photo.storage_path && sb ? sb.storage.from('personalities').remove([photo.storage_path]) : Promise.resolve();
+      p1.then(function(){return dbDelete('personality_gallery',photo.id);}).then(load);
+    }
+
+    return h('div',null,
+      h('div',{style:{display:'flex',alignItems:'center',gap:12,marginBottom:18}},
+        h('button',{className:'btn btn-outline btn-sm',onClick:p.onBack},'\u2190 Back'),
+        h('h3',{style:{fontSize:'1.4rem'}},'Gallery: '+p.person.name)
+      ),
+      h(Msg,{type:msg.type,text:msg.text}),
+      h('div',{className:'acard'},
+        h('h4',{style:{marginBottom:14}},'Add Gallery Photos'),
+        h(FileUpload,{onFiles:pickFiles,preview:preview,multiple:true}),
+        prog>0 && h('div',{className:'pbar'},h('div',{className:'pbar-fill',style:{width:prog+'%'}})),
+        h('button',{className:'btn btn-gold',style:{marginTop:12},onClick:add,disabled:busy},
+          busy ? [h(Spin),'Uploading (' + prog + '%)\u2026'] : 'Upload to Gallery'
+        )
+      ),
+      loading ? h('div',{className:'loading'},h(Spin),'Loading\u2026')
+      : gallery.length===0 ? h('p',{style:{color:'var(--muted)',fontSize:13}},'No gallery photos yet.')
+      : h('div',{className:'aphoto-grid'},
+          gallery.map(function(photo){
+            return h('div',{className:'aphoto-item',key:photo.id},
+              h('img',{src:photo.image_url,alt:''}),
+              h('button',{className:'del-btn',title:'Delete photo',onClick:function(){del(photo);}},'✕')
+            );
+          })
+        )
+    );
+  }
+
+  /* ── Admin: Bookings ── */
+  function AdminBookings(){
+    var _b=useState([]); var bookings=_b[0]; var setBookings=_b[1];
+    var _l=useState(true); var loading=_l[0]; var setLoading=_l[1];
+    useEffect(function(){load();},[]);
+    function load(){
+      if(!configured){setLoading(false);return;}
+      dbGet('bookings').then(function(d){setBookings(d);setLoading(false);});
+    }
+    function confirmBooking(id){
+      dbUpdate('bookings',id,{status:'confirmed'}).then(load);
+    }
+    function del(id){
+      if(!confirm('Delete this booking?')) return;
+      dbDelete('bookings',id).then(load);
+    }
+    if(loading) return h('div',{className:'loading'},h(Spin),'Loading\u2026');
+    return h('div',null,
+      h('h3',{style:{fontSize:'1.4rem',marginBottom:10}},'Booking Requests ('+bookings.length+')'),
+      !configured&&h('p',{style:{color:'var(--muted)',fontSize:13,marginBottom:14}},'Configure Supabase to view bookings.'),
+      bookings.length===0&&configured&&h('p',{style:{color:'var(--muted)',fontSize:13}},'No bookings yet.'),
+      bookings.map(function(b){
+        var isConfirmed = b.status === 'confirmed';
+        return h('div',{className:'acard',key:b.id, style:isConfirmed?{borderLeft:'4px solid var(--gold)'}:{}},
+          h('div',{style:{display:'flex',justifyContent:'space-between',flexWrap:'wrap',gap:10}},
+            h('div',null,
+              h('div',{style:{display:'flex',alignItems:'center',gap:8}},
+                h('h4',null,b.name),
+                isConfirmed && h('span',{style:{fontSize:10,background:'var(--gold)',color:'#fff',padding:'2px 6px',borderRadius:3,textTransform:'uppercase'}},'Confirmed')
+              ),
+              h('div',{className:'meta',style:{marginTop:3}},b.email+(b.phone?' \u00B7 '+b.phone:'')),
+              h('div',{style:{marginTop:8,display:'flex',gap:10,flexWrap:'wrap'}},
+                h('span',{style:{background:'var(--cream)',padding:'3px 10px',fontSize:11,letterSpacing:'.1em'}},b.service),
+                b.preferred_date&&h('span',{style:{fontSize:12,color:'var(--muted)'}},b.preferred_date)
+              ),
+              b.message&&h('p',{style:{marginTop:8,fontSize:13,color:'var(--muted)',lineHeight:1.7,maxWidth:480}},b.message)
+            ),
+            h('div',{style:{display:'flex',flexDirection:'column',alignItems:'flex-end',gap:8}},
+              h('div',{style:{fontSize:11,color:'var(--muted)',whiteSpace:'nowrap'}},
+                new Date(b.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+              ),
+              h('div',{style:{display:'flex',gap:8}},
+                !isConfirmed && h('button',{className:'btn btn-outline btn-sm',onClick:function(){confirmBooking(b.id);}},'Confirm'),
+                h('button',{className:'btn btn-red btn-sm',onClick:function(){del(b.id);}},'Delete')
+              )
+            )
+          )
+        );
+      })
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(AdminPage));
+})();
+</script>
+</body>
+</html>

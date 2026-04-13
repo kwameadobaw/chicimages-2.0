@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Book a Session - Lumière Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="shared.js"></script>
+<script>
+(function(){
+  function BookingPage(){
+    var _f=useState({name:'',email:'',phone:'',service:'',date:'',message:''}); var f=_f[0]; var setF=_f[1];
+    var _b=useState(false); var busy=_b[0]; var setBusy=_b[1];
+    var _d=useState(false); var done=_d[0]; var setDone=_d[1];
+    var _e=useState(''); var err=_e[0]; var setErr=_e[1];
+
+    function ch(e){var n=e.target.name,v=e.target.value;setF(function(x){var o=Object.assign({},x);o[n]=v;return o;});}
+
+    function submit(){
+      if(!f.name||!f.email||!f.service){setErr('Please fill in all required fields.');return;}
+      setErr(''); setBusy(true);
+      if(!configured){
+        setTimeout(function(){setBusy(false);setDone(true);},800);
+        return;
+      }
+
+      // 1. Save to Supabase for Admin Panel
+      dbInsert('bookings',{name:f.name,email:f.email,phone:f.phone,service:f.service,preferred_date:f.date||null,message:f.message})
+        .then(function(r){
+          if(r.error){setErr('Something went wrong. Please try again.');setBusy(false);return;}
+          
+          // 2. Send Email via FormSubmit
+          return fetch('https://formsubmit.co/ajax/adobaw.kjhcvoh@gmail.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              _subject: 'New Booking Request from ' + f.name,
+              Name: f.name,
+              Email: f.email,
+              Phone: f.phone || 'N/A',
+              Service: f.service,
+              'Preferred Date': f.date || 'Not specified',
+              Message: f.message || 'No message provided'
+            })
+          });
+        })
+        .then(function(){
+          setBusy(false);
+          setDone(true);
+        })
+        .catch(function(err){
+          console.error('Email error:', err);
+          setBusy(false);
+          setDone(true); // Still show success since it's saved in DB
+        });
+    }
+
+    if(done) return h('div',{className:'page'},
+      h(Nav),
+      h('div',{className:'success-wrap'},
+        h('div',{className:'success-icon'},'\u2736'),
+        h('h2',null,'Booking Received'),
+        h('p',null,'Thank you, '+f.name+'. Your request has been sent.\nWe\u2019ll be in touch within 48 hours.'),
+        h('button',{className:'btn btn-dark',onClick:function(){window.location.href='index.html';}},'\u2190 Return to Homepage')
+      ),
+      h(Footer)
+    );
+
+    var SVC=['Wedding & Events','Portrait Session','Editorial & Brand','Personality Spotlight','Corporate Event','Fine Art Print'];
+    return h('div',{className:'page'},
+      h(Nav),
+      h('div',{className:'bwrap'},
+        h('span',{className:'sec-label'},'Reserve Your Session'),
+        h('h2',{className:'sec-title'},'Book a Session'),
+        h('div',{className:'divider'}),
+        h('p',{className:'sec-body',style:{marginBottom:30}},"Fill in the form and we\u2019ll respond within 48 hours with availability and a custom quote."),
+        h(Msg,{type:'error',text:err}),
+        h('div',{className:'frow'},
+          h('div',{className:'fgroup'},h('label',null,'Full Name *'),h('input',{name:'name',value:f.name,onChange:ch,placeholder:'Your name'})),
+          h('div',{className:'fgroup'},h('label',null,'Email *'),h('input',{name:'email',type:'email',value:f.email,onChange:ch,placeholder:'your@email.com'}))
+        ),
+        h('div',{className:'frow'},
+          h('div',{className:'fgroup'},h('label',null,'Phone'),h('input',{name:'phone',value:f.phone,onChange:ch,placeholder:'+233 \u2026'})),
+          h('div',{className:'fgroup'},h('label',null,'Preferred Date'),h('input',{name:'date',type:'date',value:f.date,onChange:ch}))
+        ),
+        h('div',{className:'fgroup'},h('label',null,'Service *'),
+          h('select',{name:'service',value:f.service,onChange:ch},
+            [h('option',{key:'',value:''},'Select a service')].concat(SVC.map(function(s){return h('option',{key:s,value:s},s);}))
+          )
+        ),
+        h('div',{className:'fgroup'},h('label',null,'Message'),h('textarea',{name:'message',value:f.message,onChange:ch,placeholder:'Tell me about your vision, event details, or any questions\u2026'})),
+        h('button',{className:'btn btn-gold',onClick:submit,disabled:busy},busy?h(Spin):null,busy?'Sending\u2026':'Send Booking Request')
+      ),
+      h(Footer),
+      h(AdminLink)
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(BookingPage));
+})();
+</script>
+</body>
+</html>
