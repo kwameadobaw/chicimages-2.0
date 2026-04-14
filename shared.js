@@ -9,7 +9,7 @@ var useState = React.useState;
 var useEffect = React.useEffect;
 var useRef = React.useRef;
 
-var configured = CFG.url !== 'YOUR_SUPABASE_URL';
+var configured = CFG.url && CFG.url !== 'YOUR_SUPABASE_URL' && !CFG.url.startsWith('__');
 var sb = configured ? supabase.createClient(CFG.url, CFG.key) : null;
 
 /* ── DB helpers ── */

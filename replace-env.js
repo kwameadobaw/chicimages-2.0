@@ -12,7 +12,11 @@ const replacements = {
 };
 
 for (const [placeholder, value] of Object.entries(replacements)) {
-  content = content.split(placeholder).join(value);
+  if (value) {
+    content = content.split(placeholder).join(value);
+  } else {
+    console.warn(`Warning: Environment variable for ${placeholder} is not set.`);
+  }
 }
 
 fs.writeFileSync(sharedJsPath, content);
